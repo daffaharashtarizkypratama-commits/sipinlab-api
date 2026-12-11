@@ -30,7 +30,7 @@ class PeminjamanController extends Controller
                 $query->where(fn ($q) => $q->where('kode', 'like', $kata)
                     ->orWhere('nama_peminjam', 'like', $kata)
                     ->orWhere('nim', 'like', $kata)
-                    ->orWhereHas('alat', fn ($a) => $a->where('nama', 'like', $kata)));
+                    ->orWhereHas('alat', fn ($a) => $a->where('nama', 'like', $kata)->orWhere('kode', 'like', $kata)));
             })
             ->latest()
             ->paginate($perPage > 0 ? $perPage : 10)
@@ -103,3 +103,4 @@ class PeminjamanController extends Controller
             ->additional(['message' => 'Pengembalian berhasil dicatat.']);
     }
 }
+
